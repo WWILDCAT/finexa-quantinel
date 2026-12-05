@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FINEXA | Keep the taka in the loop</title>
+<meta name="description" content="Static Round 1 frontend mockup of FINEXA by Team QUANTINEL. All numbers are dummy data.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#10201b;--mu:#5b6b65;--paper:#f4f7f5;--card:#fff;--line:#dbe4df;--g:#0b6b4f;--g2:#d6efe5;--r:#e4452f;--r2:#fde3de;--gold:#f2b632}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font-family:'Hind Siliguri',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.5;font-size:16px}
+h1,h2,h3,.num{font-family:'Bricolage Grotesque','Hind Siliguri',system-ui,sans-serif;letter-spacing:-.02em}
+a,button{font:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:14px clamp(16px,4vw,48px);background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Bricolage Grotesque';font-weight:800;font-size:22px;color:var(--g)}
+.tabs{display:flex;gap:4px;background:var(--paper);padding:4px;border-radius:999px;margin-left:auto}
+.tabs button{border:0;background:none;padding:8px 16px;border-radius:999px;color:var(--mu);font-weight:500}
+.tabs button[aria-selected=true]{background:var(--g);color:#fff}
+.demo{font-size:13px;color:var(--mu);border:1px solid var(--line);border-radius:999px;padding:3px 12px}
+main{max-width:1120px;margin:auto;padding:clamp(20px,4vw,48px) clamp(16px,4vw,48px) 40px}
+.view{display:none}.view.on{display:block}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+h1{font-size:clamp(34px,5.4vw,60px);line-height:1.02;font-weight:800}
+.lede{color:var(--mu);margin:14px 0 24px;max-width:46ch;font-size:18px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--paper);border-radius:12px;padding:4px;margin-bottom:18px}
+.seg button{border:0;background:none;padding:10px;border-radius:9px;font-weight:600;color:var(--mu)}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px #0002}
+.flow{display:flex;height:56px;border-radius:12px;overflow:hidden;background:var(--paper)}
+.flow i{display:flex;align-items:center;padding:0 12px;font-style:normal;font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.flow .stay{background:var(--g);color:#fff}.flow .leak{background:var(--r);color:#fff}
+.stats{display:flex;gap:28px;margin-top:16px;flex-wrap:wrap}.stats b{display:block;font-size:30px;font-family:'Bricolage Grotesque'}
+.stats .l{color:var(--mu);font-size:14px}.bad{color:var(--r)}.good{color:var(--g)}
+.phone{width:290px;margin:auto;background:#0d1b17;border-radius:38px;padding:12px;box-shadow:0 30px 60px -20px #0b4f3c66}
+.screen{background:var(--paper);border-radius:28px;padding:18px 16px;min-height:500px;position:relative;overflow:hidden}
+.screen small{color:var(--mu)}.bal{font-size:32px;font-weight:800;font-family:'Bricolage Grotesque'}
+.gauge{margin:10px 0 4px}.notif{background:var(--card);border-radius:16px;padding:14px;margin-top:12px;border:1px solid var(--line)}
+.notif.done{background:var(--g2);border-color:var(--g)}
+.btn{border:0;background:var(--g);color:#fff;border-radius:10px;padding:10px 16px;font-weight:600;margin-top:10px}
+.btn.alt{background:none;color:var(--g);border:1px solid var(--g)}
+.sms{font-family:ui-monospace,Menlo,monospace;font-size:12px;background:#e8efe0;border-radius:10px;padding:10px;margin-top:12px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:20px 0}
+h2{font-size:clamp(26px,3.6vw,40px);font-weight:800;line-height:1.1;margin-bottom:6px}
+.kpi b{font-size:36px;display:block;font-family:'Bricolage Grotesque';font-weight:800}.kpi span{color:var(--mu);font-size:14px}
+.two{display:grid;grid-template-columns:1fr 1.2fr;gap:16px}
+.ring{display:flex;align-items:center;gap:20px}
+table{width:100%;border-collapse:collapse}th{text-align:left;color:var(--mu);font-weight:500;font-size:14px}td,th{padding:11px 6px;border-bottom:1px solid var(--line)}
+.chip{padding:2px 10px;border-radius:999px;font-size:13px;font-weight:600}.chip.d{background:var(--g2);color:var(--g)}.chip.c{background:var(--r2);color:var(--r)}
+.heat{display:grid;grid-template-columns:repeat(8,1fr);gap:5px}
+.heat button{aspect-ratio:1;border:0;border-radius:6px;background:var(--r)}
+.heat button[aria-pressed=true]{outline:3px solid var(--ink)}
+.zone{margin-top:12px;padding:12px;border-radius:12px;background:var(--paper);min-height:64px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:12px;opacity:0;transition:.3s;pointer-events:none;z-index:9;max-width:90vw}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+footer{text-align:center;color:var(--mu);font-size:13px;padding:10px 20px 40px}
+@media(max-width:860px){.hero,.two{grid-template-columns:1fr}.tabs{margin-left:0;width:100%;overflow:auto}.demo{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<header class="top">
+<div class="logo"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="none" stroke="#0b6b4f" stroke-width="4" stroke-dasharray="52 17" stroke-linecap="round"/><circle cx="16" cy="5" r="3.5" fill="#f2b632"/></svg>FINEXA</div>
+<span class="demo">Round 1 prototype with dummy data</span>
+<div class="tabs" role="tablist" aria-label="Choose a view">
+<button role="tab" aria-selected="true" data-v="w">Worker</button><button role="tab" aria-selected="false" data-v="m">Merchant</button><button role="tab" aria-selected="false" data-v="o">Operations</button></div>
+</header>
+<main>
+<!-- WORKER -->
+<section id="w" class="view on" aria-label="Worker view">
+<div class="hero"><div>
+<h1>Keep the taka in the loop.</h1>
+<p class="lede">Your salary lands at 9:12 AM. Most of it would be cashed out by lunch. Pick what happens next and watch where Tk 18,500 goes.</p>
+<div class="panel">
+<div class="seg" role="group" aria-label="What do you do with your salary?"><button id="bCash" aria-pressed="false">Cash it all out</button><button id="bQR" aria-pressed="true">Pay with Bangla QR</button></div>
+<div class="flow" aria-hidden="true"><i class="stay" id="fStay">Stays digital</i><i class="leak" id="fLeak"></i></div>
+<div class="stats"><div><b class="num good" id="sKeep">Tk 18,500</b><span class="l">stays in your wallet or goes to shops by QR</span></div><div><b class="num" id="sFee">Tk 0</b><span class="l" id="sFeeL">fees on QR payments up to Tk 1,000</span></div></div>
+</div></div>
+<div><div class="phone"><div class="screen">
+<small>Salary received today</small><div class="bal">Tk 18,500</div>
+<svg class="gauge" viewBox="0 0 200 110" width="100%" aria-label="Cash-out risk 82 percent"><path d="M20 100A80 80 0 0 1 180 100" fill="none" stroke="#dbe4df" stroke-width="16" stroke-linecap="round"/><path id="gArc" d="M20 100A80 80 0 0 1 180 100" fill="none" stroke="#e4452f" stroke-width="16" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/><text x="100" y="88" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="34" fill="#10201b">82%</text></svg>
+<small>Chance you cash out in the next 24 hours</small>
+<div class="notif" id="notif"><b>Rahim Grocery, 200 m away</b><div style="font-size:14px;color:var(--mu)">Pay today's bazar with Bangla QR. No fee.</div><button class="btn" id="pay">Pay Tk 850 by QR</button> <button class="btn alt" id="auto">Auto-pay rent</button></div>
+<div class="sms">FINEXA: Pay Rahim Grocery by QR today, fee Tk 0. Reply 1 for your code.<br><span style="opacity:.6">Lite message for feature phones. No USSD session.</span></div>
+</div></div></div></div>
+</section>
+<!-- MERCHANT -->
+<section id="m" class="view" aria-label="Merchant view">
+<h2>Rahim Grocery, Mirpur 10</h2><p class="lede">Every supplier you pay digitally raises your score. Reach 80 to unlock a working-capital loan offer.</p>
+<div class="two"><div class="panel ring">
+<svg width="150" height="150" viewBox="0 0 150 150" aria-label="Digital Loop Score 74 out of 100"><circle cx="75" cy="75" r="60" fill="none" stroke="#dbe4df" stroke-width="14"/><circle id="rArc" cx="75" cy="75" r="60" fill="none" stroke="#0b6b4f" stroke-width="14" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 75 75)"/><text x="75" y="84" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="36" fill="#10201b">74</text></svg>
+<div><h3>Digital Loop Score</h3><p class="lede" style="margin:4px 0 0;font-size:15px">6 points to loan eligibility. 61% of purchases paid digitally this month.</p></div></div>
+<div class="panel"><h3 style="margin-bottom:6px">This week's suppliers</h3><table><tr><th>Supplier</th><th>Amount</th><th>Paid by</th></tr>
+<tr><td>Karim Wholesale</td><td>Tk 42,000</td><td><span class="chip d">Digital</span></td></tr>
+<tr><td>Sathi FMCG</td><td>Tk 18,500</td><td><span class="chip d">Digital</span></td></tr>
+<tr><td>Bazar Traders</td><td>Tk 12,000</td><td id="bt"><span class="chip c">Cash</span></td></tr></table>
+<button class="btn" id="inv">Invite Bazar Traders to Bangla QR</button></div></div>
+</section>
+<!-- OPS -->
+<section id="o" class="view" aria-label="Operations view">
+<h2>Cash-out leakage, Gazipur hub</h2><p class="lede">Select a block to see where digital money turns into cash.</p>
+<div class="grid3"><div class="panel kpi"><b class="good" data-n="38.4" data-d="1" data-s="%">0</b><span>24-hour float retention</span></div><div class="panel kpi"><b data-n="12480" data-s="">0</b><span>active Bangla QR merchants</span></div><div class="panel kpi"><b data-n="3.2" data-d="1" data-p="Tk " data-s=" lakh">0</b><span>USSD and SMS cost saved this month</span></div></div>
+<div class="panel"><div class="heat" id="heat" role="group" aria-label="Leakage map"></div><div class="zone" id="zone">Choose a block on the map.</div></div>
+</section>
+</main>
+<footer>Static prototype. Every figure on this page is dummy data. Team QUANTINEL, Fintech and Financial Inclusion.</footer>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2600)};
+const fmt=n=>'Tk '+Math.round(n).toLocaleString('en-US');
+// tabs
+$$('.tabs button').forEach(b=>b.onclick=()=>{$$('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));$$('.view').forEach(v=>v.classList.toggle('on',v.id===b.dataset.v));run(b.dataset.v)});
+// worker toggle: cash-out avg Tk 16.70 per Tk 1,000 (team illustration); QR fee Tk 0 up to Tk 1,000
+function mode(qr){$('#bQR').setAttribute('aria-pressed',qr);$('#bCash').setAttribute('aria-pressed',!qr);
+const fee=18.5*16.7;$('#fStay').style.width=qr?'100%':'0%';$('#fLeak').style.width=qr?'0%':'100%';$('#fLeak').textContent=qr?'':'Leaves the loop';
+$('#sKeep').textContent=fmt(qr?18500:0);$('#sKeep').className='num '+(qr?'good':'bad');
+$('#sFee').textContent=fmt(qr?0:fee);$('#sFee').className='num '+(qr?'':'bad');
+$('#sFeeL').textContent=qr?'fees on QR payments up to Tk 1,000':'agent fee at about Tk 16.70 per Tk 1,000'}
+$('#bQR').onclick=()=>mode(true);$('#bCash').onclick=()=>mode(false);
+$('#pay').onclick=()=>{const n=$('#notif');n.classList.add('done');n.innerHTML='<b>Paid Tk 850 to Rahim Grocery</b><div style="font-size:14px;color:var(--mu)">Fee Tk 0. Your cash-out risk is now lower.</div>';toast('Paid. Demo only, no real payment.')};
+$('#auto').onclick=()=>toast('Rent auto-pay set up (demo)');
+$('#inv').onclick=e=>{e.target.disabled=true;e.target.textContent='Invite sent';$('#bt').innerHTML='<span class="chip d">Invited</span>';toast('Invite sent to Bazar Traders (demo)')};
+// ops heatmap
+const zones=['Tongi Station Rd','Gazipur Chourasta','Konabari','Board Bazar','Joydebpur','Mawna','Kaliakair','Bhawal'];
+const lv=[.9,.7,.45,.3,.8,.35,.5,.25,.6,.85,.3,.4,.7,.2,.55,.75];
+const h=$('#heat');for(let i=0;i<40;i++){const b=document.createElement('button');const v=lv[(i*7)%16]*(i%5===0?.5:1);b.style.opacity=.15+v*.85;
+const z=zones[i%8]+' block '+(i+1),p=Math.round(30+v*60);b.setAttribute('aria-label',z+', '+p+' percent cash-out leakage');b.setAttribute('aria-pressed','false');
+b.onclick=()=>{$$('#heat button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');$('#zone').innerHTML='<b>'+z+'</b><br>'+p+'% of incoming digital money is cashed out within 24 hours. '+(p>65?'Top wholesale cash-out node here: invite suppliers to Bangla QR.':'Retention is healthy here.')};h.appendChild(b)}
+// count-up and arcs
+function count(){$$('[data-n]').forEach(e=>{const t=+e.dataset.n,d=+e.dataset.d||0,p=e.dataset.p||'',s=e.dataset.s,st=performance.now();(function f(n){const k=Math.min(1,(n-st)/900),v=t*(1-Math.pow(1-k,3));e.textContent=p+(d?v.toFixed(d):Math.round(v).toLocaleString('en-US'))+s;if(k<1)requestAnimationFrame(f)})(st)})}
+function arc(id,v){const e=$(id);e.style.transition='stroke-dasharray 1s cubic-bezier(.2,.8,.2,1)';requestAnimationFrame(()=>e.setAttribute('stroke-dasharray',v+' 100'))}
+function run(v){if(v==='w'){arc('#gArc',82)}if(v==='m')arc('#rArc',74);if(v==='o')count()}
+mode(true);run('w');
+</script></body></html>
