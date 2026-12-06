@@ -46,6 +46,12 @@ The project targets **SDG 8.10**: strengthen domestic financial institutions to 
 - active Bangla QR micro-merchants retained
 - thin-file merchants reaching a credit-readiness score
 
+## AI tools disclosure
+
+- **Claude (Anthropic)** helped us write and refactor the frontend code, draft this README and lay out the pitch deck. Every figure was checked by the team against our data pack.
+- **The product itself uses no AI APIs in Round 1.** The prototype is static HTML, CSS and JavaScript, and every risk score and KPI on its screens is mock data.
+- **Planned after 11 December:** LightGBM (MIT licence) and NetworkX (BSD licence), trained on synthetic data. We will not use an LLM API.
+
 ## Sources
 
 1. Bangladesh Bank Annual Report; The Business Standard, 16 Jun 2026: payment mode split and printing cost.
@@ -60,4 +66,4 @@ The project targets **SDG 8.10**: strengthen domestic financial institutions to 
 
 ## Licence
 
-MIT. The fonts (Fraunces, Plus Jakarta Sans and Hind Siliguri) are loaded from Google Fonts under the SIL Open Font License.
+MIT. See [LICENSE](LICENSE). The fonts (Fraunces, Plus Jakarta Sans and Hind Siliguri) are loaded from Google Fonts under the SIL Open Font License.
